@@ -744,7 +744,6 @@ def main():
                    f"range {data['y'].min():.1f} to {data['y'].max():.1f}")
         with st.expander("Peek at the raw data"):
             st.dataframe(data, height=250)
-
         # Only show configuration if data is loaded
         if st.session_state.data_loaded and st.session_state.current_data is not None:
             data = st.session_state.current_data
@@ -809,27 +808,21 @@ def main():
 
         st.info(f"Train: {len(train_df)} | Test: {len(test_df)}")
 
-        # Frequency
-        if metadata and 'freq' in metadata:
-            default_freq = metadata['freq']
-        else:
-            default_freq = 'MS'
+        # Detect the time step from the dates themselves
+        detected = pd.infer_freq(data["ds"].sort_values()) or metadata.get("freq", "MS")
+        labels = list(FREQUENCY_OPTIONS.keys())
+        codes = list(FREQUENCY_OPTIONS.values())
+        match = next((l for l, c in zip(labels, codes) if detected.startswith(c)), labels[3])
 
-        # Find the index of default frequency
-        freq_values = list(FREQUENCY_OPTIONS.values())
-        try:
-            freq_index = freq_values.index(default_freq)
-        except ValueError:
-            freq_index = 3  # Default to Monthly Start
+        # When the dataset changes, reset the dropdown to the detected step
+        if st.session_state.get("last_dataset") != choice:
+            st.session_state["cfg_freq"] = match
+            st.session_state["last_dataset"] = choice
 
-        freq_label = st.selectbox(
-            "Frequency:",
-            options=list(FREQUENCY_OPTIONS.keys()),
-            index=freq_index,
-            help="Time series frequency",
-            key="cfg_freq"  # NEW
-        )
+        freq_label = st.selectbox("Time step", labels, key="cfg_freq",
+                                  help=f"Detected from your dates: {match}")
         freq = FREQUENCY_OPTIONS[freq_label]
+
 
         # Season length
         if metadata and 'season_length' in metadata:
