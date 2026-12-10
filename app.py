@@ -430,7 +430,6 @@ def run_forecast(
                 model_type=model_type,
                 freq=params['freq'],
                 lags=params.get('lags'),
-                **params.get('model_params', {})
             )
 
         elif module_type == "NeuralForecast":
