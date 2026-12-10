@@ -1,0 +1,38 @@
+Let's make this more user friendly: 
+Audience: Students(or life long learners!) learning deep forecasting principles for the first time.
+Purpose: Give a clear map of examples and the breakdown of different models. Sometimes I get lost in the sauce of forecasting principles. 
+I like to live by a couple rules to guide my decision making in the future. These "rules" help me have a basis, a starting point.
+Unfortunately, with the topics in this class, I start to feel lost with no direction. This app should act as way to clear the fog a little, 
+keep things simple, and act as a learning tool. Simple explinations, suggested (albeit loose) guidelines, and clear steps should be the theme of this tool.
+I'm picturing almost a decision tree type roadmap.
+General Theme: Retro color scheme (80s "back to the future" film vibe), simple, readable and easy to navigate
+
+**The Title of the app is "Backpack to the Future"
+**If it is possible, I want to eliminate the side bar, I am not a fan of it.
+**All the emojis should also be eliminated
+
+Tab 1: Model Summaries (incorporate respective color theme)
+- Dataset selection step at the top: a dropdown that has the sample datasets, but the top option is "upload my own". Upon choosing your own, there is a place to drop a CSV file (caption here to quickly describe what is acceptable for this csv file to work properly)
+- fun little icon should show up next to your selection that best fits the selected datset
+- Model selection (select boxes for each type of model, you can choose up to 2 of each type)
+- Strategy selection dropdown, along with the rest of the fine tuning (these should have logical defaults so there is a place for a clueless student to start.)
+- LAUNCH FORECAST button (Either similar to what is in the template or maybe a big circular one like in cartoons)
+- Side by side of every model selected, plot of all of the models in one, comparisons table and quick look explinations
+- download results option at the bottom
+
+Tab 2: Stats Forecast Model(s) (Blue Theme)
+- forecast visual against actual and naive benchmark
+- The following expanding explination boxes
+    - "When is this the best first choice and why" explination box
+    - "things you can adjust as the analyst and when to adjust them" list/explination box
+    - "show me the code"
+
+Tab 3: Machine Learning Forecast Model(s) (Hot Pink Theme)
+- Follow template from tab 2 in this model's context
+
+Tab 4: Neural Forecast Model(s) (Purple Theme)
+- Follow template from tab 2 in this model's context
+
+
+
+**Substitute the blue, purple and hot pink with more muted but distinct colors that are from a classic "back to the future" film pallette (reds, tans, navy blue, muted orange, etc)
